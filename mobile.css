@@ -1,0 +1,39 @@
+.mobile-controls { display: none; }
+@media (max-width: 700px), (pointer: coarse) and (max-width: 1024px) {
+.top { top: max(8px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); align-items: center; gap: 6px; }
+.brandmark { width: 30px; height: 30px; font-size: 16px; }
+.brand { gap: 6px; } .brand b { font-size: 12px; } .brand small { display: none; }
+.actions { gap: 5px; } .actions button { min-height: 44px; padding: 6px 9px; font-size: 10px; }
+.mission { top: calc(max(8px, env(safe-area-inset-top)) + 52px); left: max(10px, env(safe-area-inset-left)); width: calc(50% - 16px); padding: 10px; }
+.mission h2 { font-size: 16px; margin: 5px 0; } .mission p { font-size: 11px; line-height: 1.35; }
+.status { margin-top: 6px; font-size: 9px; } 
+.overlay > div.panel { top: calc(max(8px, env(safe-area-inset-top)) + 52px) !important; right: max(10px, env(safe-area-inset-right)) !important; width: calc(50% - 16px); padding: 8px !important; font-size: 10px !important; line-height: 1.35 !important; }
+.overlay > canvas[aria-label^="Route map"] { top: calc(max(8px, env(safe-area-inset-top)) + 140px) !important; right: max(10px, env(safe-area-inset-right)) !important; width: min(38vw, 150px) !important; }
+.bottom { left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); bottom: calc(max(10px, env(safe-area-inset-bottom)) + 116px); }
+.instruments { width: 100%; justify-content: space-between; gap: 5px; padding: 8px 10px; }
+.metric { min-width: 0; } .metric small { font-size: 8px; letter-spacing: .08em; } .metric strong { font-size: 17px; } .metric em { font-size: 9px; }
+.track { width: 48px; margin-top: 4px; } .controls { display: none; }
+.modal { padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); overflow: auto; }
+.card { width: min(440px, 100%); max-height: 100%; overflow: auto; padding: 22px; } .card h1 { font-size: clamp(27px, 8vw, 38px); }
+.primary { min-height: 44px; } 
+.mobile-controls { position: absolute; left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: end; pointer-events: none; gap: 8px; }
+.mobile-controls .throttle, .mobile-controls .steer { display: grid; gap: 5px; pointer-events: auto; }
+.mobile-controls .throttle { grid-template-columns: 72px; } .mobile-controls .steer { grid-template-columns: repeat(3, 50px); }
+.mobile-controls button { min-height: 50px; border: 1px solid #8bcbc9; border-radius: 12px; color: white; background: rgba(16, 51, 58, .85); font: 700 14px system-ui, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
+.mobile-controls button:active, .mobile-controls button.pressed { background: #7cd8ca; color: #102f35; }
+.mobile-controls .pitch-up { grid-column: 2; } .mobile-controls .bank-left { grid-column: 1; grid-row: 2; } .mobile-controls .pitch-down { grid-column: 2; grid-row: 2; } .mobile-controls .bank-right { grid-column: 3; grid-row: 2; }
+}
+@media (max-height: 500px) and (pointer: coarse), (max-height: 500px) and (max-width: 700px) {
+    .mission { width: min(180px, 25vw); max-height: 95px; overflow: hidden; }
+    .overlay > div.panel { width: min(190px, 25vw); }
+    .overlay > canvas[aria-label^="Route map"] { top: calc(max(8px, env(safe-area-inset-top)) + 120px) !important; width: min(18vw, 100px) !important; }
+    .bottom { left: 29%; right: 29%; top: calc(max(8px, env(safe-area-inset-top)) + 52px); bottom: auto; }
+    .instruments { padding: 6px; } .metric strong { font-size: 14px; } .track { width: 36px; }
+    }
+.mobile-hint { display: none; }
+@media (max-width: 700px), (pointer: coarse) and (max-width: 1024px) { .mobile-hint { display: block; font-size: 12px; line-height: 1.4; color: #a4f2dc; } }
+.mobile-controls, .mobile-controls button { -webkit-touch-callout: none; }
+.tilt-button { display: none; }
+@media (max-width: 700px), (pointer: coarse) and (max-width: 1024px) { .actions .tilt-button { display: block; } .tilt-button[aria-pressed="true"] { background: #7cd8ca; color: #102f35; } }
+@media (max-height: 500px) and (pointer: coarse), (max-height: 500px) and (max-width: 700px) { .mission { max-height: none; padding: 8px; } .mission h2 { font-size: 14px; } .mission p { font-size: 10px; line-height: 1.25; } }
+.actions .tilt-button[aria-pressed="true"], .actions .tilt-button[aria-pressed="true"]:hover { background: #7cd8ca; color: #102f35; }
